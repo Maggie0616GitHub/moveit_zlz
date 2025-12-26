@@ -1,0 +1,44 @@
+# YAML 配置文件示例
+
+# 规划器配置
+bedrobot:
+  # 规划器插件名称
+  planning_plugin: "ompl_interface/OMPLPlanner"
+  
+  # RobotModel 文件路径（相对于可执行程序运行目录）
+  robot_model:
+    urdf_path: "../config/bedrobot.urdf"
+    srdf_path: "../config/bedrobot.srdf"
+    joint_limits_path: "../config/joint_limits.yaml"
+  
+  # 请求适配器（空格分隔）
+  request_adapters: >
+    default_planner_request_adapters/AddTimeOptimalParameterization
+    default_planner_request_adapters/FixWorkspaceBounds
+    default_planner_request_adapters/FixStartStateBounds
+    default_planner_request_adapters/FixStartStateCollision
+    default_planner_request_adapters/FixStartStatePathConstraints
+  
+  # OMPL 配置
+  ompl:
+    planning_plugins:
+      - "ompl_interface/OMPLPlanner"
+    request_adapters:
+      - "default_planner_request_adapters/AddTimeOptimalParameterization"
+      - "default_planner_request_adapters/FixWorkspaceBounds"
+      - "default_planner_request_adapters/FixStartStateBounds"
+      - "default_planner_request_adapters/FixStartStateCollision"
+      - "default_planner_request_adapters/FixStartStatePathConstraints"
+    planner_configs:
+      RRTConnectkConfigDefault:
+        type: geometric::RRTConnect
+        range: 0.1
+        longest_valid_segment_fraction: 0.05
+        maximum_waypoint_distance: 2
+
+    # 组级（MoveIt 规划组）配置：按需添加你的规划组名，例如 bedrobot_arm
+    bedrobot_arm:
+      enforce_constrained_state_space: true
+      projection_evaluator: "joints(joint1,joint2)"
+      planner_configs:
+        - RRTConnectkConfigDefault
